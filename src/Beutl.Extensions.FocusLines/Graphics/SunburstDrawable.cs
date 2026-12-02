@@ -61,7 +61,12 @@ public sealed partial class SunburstDrawable : Drawable, IEditingHandleProvider
     [Display(Name = nameof(Strings.Background), Description = nameof(Strings.BackgroundDescription), ResourceType = typeof(Strings))]
     public IExpressionProperty<Brush?> Background { get; } = Property.CreateExpression<Brush?>();
 
-    public IReadOnlyList<EditingHandle> GetEditingHandles(MediaTime time) => CenterHandle.Get(this, Center, time);
+    public IReadOnlyList<EditingHandle> GetEditingHandles(EditingHandleQuery query) => CenterHandle.Get(this, Center, query.Time);
+
+    public IReadOnlyList<EditingGuideLine> GetEditingGuides(EditingHandleQuery query) => [];
+
+    // The handle is bound to Center, which the host moves itself, so it never asks for this.
+    public Action<Point> BeginEditingHandleDrag(string id, EditingHandleQuery query) => static _ => { };
 
     public new partial class Resource
     {

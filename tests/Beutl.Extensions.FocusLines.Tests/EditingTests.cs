@@ -21,7 +21,7 @@ public class EditingTests
         drawable.Center.Value = new Point(100, -50);
         HeadlessScene.Create(drawable);
 
-        EditingHandle handle = drawable.GetEditingHandles(MediaTime.Zero).Single();
+        EditingHandle handle = drawable.GetEditingHandles(new EditingHandleQuery(MediaTime.Zero)).Single();
 
         Assert.That(handle.Position, Is.EqualTo(new Point(1060, 490)));
         Assert.That(handle.Property, Is.SameAs(drawable.Center));
@@ -37,7 +37,7 @@ public class EditingTests
         drawable.Center.SetKeyFrameAnimation(animation);
         HeadlessScene.Create(drawable);
 
-        EditingHandle handle = drawable.GetEditingHandles(MediaTime.FromSeconds(1)).Single();
+        EditingHandle handle = drawable.GetEditingHandles(new EditingHandleQuery(MediaTime.FromSeconds(1))).Single();
 
         Assert.That(handle.Position.X, Is.EqualTo(1060).Within(0.01));
         Assert.That(handle.Position.Y, Is.EqualTo(540).Within(0.01));
@@ -46,7 +46,7 @@ public class EditingTests
     [Test]
     public void ADrawableOutsideAScenehasNoHandle()
     {
-        Assert.That(new SunburstDrawable().GetEditingHandles(MediaTime.Zero), Is.Empty);
+        Assert.That(new SunburstDrawable().GetEditingHandles(new EditingHandleQuery(MediaTime.Zero)), Is.Empty);
     }
 
     [Test]

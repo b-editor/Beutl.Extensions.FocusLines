@@ -37,7 +37,7 @@ internal static class HeadlessScene
                 ZIndex = { Value = layer++ },
             };
             element.AddObject(obj);
-            scene.AddChild(element);
+            scene.AddChild(element, ElementOverlapHandling.Auto, true);
         }
 
         return scene;
