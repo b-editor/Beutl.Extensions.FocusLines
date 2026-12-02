@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Reflection;
 using System.Resources;
+using Beutl.Engine;
 using Beutl.Extensibility;
 using Beutl.Extensions.FocusLines.Graphics;
 using Beutl.Extensions.FocusLines.Properties;
@@ -94,7 +95,7 @@ public class LocalizationTests
 
             var drawable = new FocusLinesDrawable();
             HeadlessScene.Create(drawable);
-            Assert.That(drawable.GetEditingHandles(MediaTime.Zero).Single().Label, Is.EqualTo(center));
+            Assert.That(drawable.GetEditingHandles(new EditingHandleQuery(MediaTime.Zero)).Single().Label, Is.EqualTo(center));
         }
         finally
         {
